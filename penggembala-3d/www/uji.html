@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>uji</title><style>html,body{margin:0;overflow:hidden}canvas{display:block}</style>
+<script>window.tunggu = 1</script><script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+<script type="module">
+// stills of animals and of things in a hand, used by cek/hewan.sh
+import * as V from './view.js'; import * as H from './hewan.js'; import { Gerak } from './gerak.js'; window.V = V;
+const simpan = {}; window.hewan = async (j, pose, v) => { V.rig.visible = false; for (const k in simpan) simpan[k].rig.visible = false; const d = simpan[j] ||= await H.muatHewan(j); d.rig.visible = true; d.pose(pose.t || 0, pose); return draw([{ yaw: 35, pitch: 6, k: 1.25, on: [0, 0, 760], at: [V.W / 2, V.H * .52], ink: 2.2, persp: 4, ...v }]); };
+const B = {}; window.benda = async (n, s, aksi, detik, v) => { for (const k in B) B[k].visible = false; V.rig.visible = true; for (const k in simpan) simpan[k].rig.visible = false; const b = B[n] ||= await H.muatBenda(n), g = new Gerak(); H.pegang(V.utama, s, b); if (aksi) g.aksi(aksi, .6 - detik); g.jariTetap = { [s]: b.B.jari }; g.pose(.6); return draw([{ yaw: 20, pitch: 4, k: 1.2, on: [0, 0, 420], at: [V.W / 2, V.H / 2], ink: 2.4, persp: 4, ...v }]); };
+window.ready = true;
+</script>

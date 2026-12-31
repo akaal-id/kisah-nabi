@@ -1,0 +1,5 @@
+// try-out of the sea for the kingdom story
+export default { judul: 'Laut (uji coba)', tempat: 'laut', malam: 0, lama: 20, tanpaTeks: 1,
+  orang: { pemuda: { tokoh: 'pemuda', di: [-.35, 0, -.10], hadap: 10 }, t1: { tokoh: 'tentara', di: [.95, .05, -.02], hadap: -40 }, t2: { tokoh: 'tentara', di: [-1.15, 0, -.18], hadap: 50 } },
+  naskah: [[0, 'pemuda', 'muka', 'tenang'], [0, 'pemuda', 'sikap', 'berdoa', 2.2], [0, 't1', 'muka', 'kaget'], [0, 't2', 'muka', 'kaget'], [12, 'pemuda', 'pindah', [31.6, 0, .16, 90]], [12, 'pemuda', 'sikap', 'menunduk', 0], [12, 't1', 'pindah', [90, 90, 0, 0]], [12, 't2', 'pindah', [90, 90, 0, 0]]],
+  kamera: [[0, { lihat: [0, 1.3, 0], tinggi: 6.2, yaw: 8, pitch: 6, jarak: 9, malam: .35, ayun: 4, ke: { tinggi: 5.2 } }], [4, { lihat: 'pemuda', y: 1.2, tinggi: 2.4, yaw: 14, pitch: 2, jarak: 5, malam: .35, ayun: 5 }], [8, { lihat: [0, 1.6, -3], tinggi: 11, yaw: -20, pitch: 12, jarak: 15, malam: .6, ayun: 3 }], [12, { lihat: [31.4, .6, .1], tinggi: 2.6, yaw: -62, pitch: 10, jarak: 6, malam: .2 }]] };

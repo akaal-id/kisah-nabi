@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><title>Kepala Raja</title><style>html,body{margin:0;background:#cdccd1;overflow:hidden}#u{position:fixed;left:16px;bottom:14px;right:16px;font:15px system-ui;color:#42241e;display:flex;gap:14px;align-items:center}input{flex:1}body.f #u{display:none}</style>
+<div id="u"><button id="p">Putar</button><input id="y" type="range" min="-180" max="180" value="0"><span id="t">0°</span></div>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+<script type="module">
+import * as T from 'three'; import { muatBuffer } from './lib/kecil.js';
+T.ColorManagement.enabled=false; const q=new URLSearchParams(location.search), J=await (await fetch('kepala/raja.json')).json(), B=await muatBuffer('kepala/raja.bin');
+const R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); document.body.prepend(R.domElement); R.outputColorSpace=T.LinearSRGBColorSpace; R.setClearColor(0xcdccd1);
+const S=new T.Scene(), C=new T.OrthographicCamera(-1,1,1,-1,-4000,4000), G=[];
+const load=u=>new Promise((a,b)=>new T.TextureLoader().load(u,t=>{t.flipY=false;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.anisotropy=8;t.colorSpace=T.NoColorSpace;a(t)},0,b));
+/* the shape gives way a little per angle, so that at the three drawn angles it has the drawn outline; the drawing itself lies on the surface */
+const POS=`attribute vec2 kor; attribute vec3 koy; attribute float tb; varying float vT; uniform float yaw; uniform vec2 geser; uniform vec3 pusat; varying vec2 vU; varying float vB; varying vec3 vP;
+vec3 tempat(vec3 p,vec3 n,float tebal){ float s=sin(yaw),c=cos(yaw),a=abs(degrees(yaw)); float w=a<SERONG?smoothstep(0.,SERONG,a):1.-smoothstep(SERONG,90.,a); float k=(yaw>=0.?kor.x:kor.y)*w; float d0=1.-smoothstep(0.,SERONG,a); vec3 v=vec3(p.x*c+p.y*s+k,-p.z-koy.x*d0-(yaw>=0.?koy.y:koy.z)*w,p.y*c-p.x*s); vec3 m=vec3(n.x*c+n.y*s,-n.z,n.y*c-n.x*s); float l=length(m.xy); v.xy+=m.xy/max(l,.0001)*tebal*tb*smoothstep(0.,.3,l); vT=tb; v.z+=geser.x+geser.y*smoothstep(8.,SERONG,a)*(1.-smoothstep(70.,90.,a)); return v; }`.replaceAll('SERONG',J.serong.toFixed(1));
+const M4=`gl_Position=projectionMatrix*vec4(v,1.);`;
+for(const b of J.bagian){ const g=new T.BufferGeometry(), f=(o,n,k)=>new T.BufferAttribute(new Float32Array(B,o,n*k),k);
+  g.setAttribute('position',f(b.pos,b.n,3)); g.setAttribute('normal',f(b.nor,b.n,3)); g.setAttribute('kor',f(b.kor,b.n,2)); g.setAttribute('koy',f(b.koy,b.n,3)); g.setAttribute('tb',f(b.tb,b.n,1)); g.setIndex(new T.BufferAttribute(new Uint32Array(B,b.idx,b.m),1));
+  const U={yaw:{value:0},geser:{value:new T.Vector2(...b.geser)},pusat:{value:new T.Vector3(...J.pusat)},peta:{value:await load('kepala/'+b.nama+'.png')},dasar:{value:new T.Color(...b.warna.map(x=>x/255))},tinta:{value:q.has('uji')?new T.Color().setHSL(G.length/12,1,.5):new T.Color(66/255,36/255,30/255)}};
+  const m=new T.ShaderMaterial({uniforms:U,side:T.DoubleSide,vertexShader:POS+`void main(){ vec3 v=tempat(position,normal,0.); float a=abs(degrees(yaw)), t=a<BATAS1?0.:(a<BATAS2?radians(SERONG):radians(90.)), sg=yaw>=0.?1.:-1.; float k=a<BATAS1||a>=BATAS2?0.:(yaw>=0.?kor.x:kor.y); float u=position.x*sg*cos(t)+position.y*sin(t)+k*sg; if(a<BATAS1) u=position.x; float pc=a<BATAS1?pusat.x:(a<BATAS2?pusat.y:pusat.z); vU=vec2((pc+u)/1536.,position.z/1024.); vB=a>125.?1.:0.; ${M4} }`.replaceAll('SERONG',J.serong.toFixed(1)).replaceAll('BATAS1','26.').replaceAll('BATAS2','68.'),
+    fragmentShader:`uniform sampler2D peta; uniform vec3 dasar; varying vec2 vU; varying float vB; void main(){ vec4 c=texture2D(peta,vU); gl_FragColor=vec4(vB>.5?dasar:c.rgb,1.); }`});
+  const h=new T.ShaderMaterial({uniforms:U,side:T.BackSide,vertexShader:POS+`void main(){ vec3 v=tempat(position,normal,${(b.garis??2.6).toFixed(2)}); v.z-=${(b.mundur??1).toFixed(1)}; ${M4} }`,fragmentShader:`uniform vec3 tinta; varying float vT; void main(){ if(vT<.12) discard; gl_FragColor=vec4(tinta,1.); }`});
+  const a=new T.Mesh(g,m); a.frustumCulled=false; S.add(a); if(b.garis!==0){const o=new T.Mesh(g,h);o.frustumCulled=false;S.add(o);} G.push(U); }
+const W=+q.get('w')||innerWidth,H=+q.get('h')||innerHeight; if(q.has('shoot')) document.body.className='f';
+const size=(w,h)=>{R.setPixelRatio(q.has('shoot')?1:devicePixelRatio);R.setSize(w,h);const t=730,l=t*w/h;C.left=J.tengah-l/2;C.right=J.tengah+l/2;C.top=-110;C.bottom=-840;C.updateProjectionMatrix();}; size(W,H);
+window.draw=d=>{const y=d*Math.PI/180;for(const U of G)U.yaw.value=y;const a=Math.abs(d),c=a<J.serong?J.geser[0]+(J.geser[1]-J.geser[0])*a/J.serong:J.geser[1]+(J.geser[2]-J.geser[1])*Math.min(1,(a-J.serong)/(90-J.serong));const l=(C.right-C.left)/2;C.left=c*Math.sign(d||1)-l;C.right=c*Math.sign(d||1)+l;C.updateProjectionMatrix();R.render(S,C);return true};
+draw(0); window.ready=true;
+if(!q.has('shoot')){const s=document.getElementById('y'),t=document.getElementById('t');let on=false;s.oninput=()=>{on=false;t.textContent=s.value+'°';draw(+s.value)};document.getElementById('p').onclick=()=>on=!on;addEventListener('resize',()=>{size(innerWidth,innerHeight);draw(+s.value)});let k=0;setInterval(()=>{if(on){k+=1/12;const v=75*Math.sin(k*.9);s.value=v;t.textContent=Math.round(v)+'°';draw(v)}},1000/12);}
+</script>

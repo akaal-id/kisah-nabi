@@ -1,0 +1,22 @@
+"""A soldier of the king: tall, strong, short dark beard, plain rounded bronze helmet, sleeveless dark leather armour over a dark-red tunic to the knees, wrist guards, dark trousers, boots. One model for all soldiers.
+   bash cek/bangun.sh tentara   ->  tentara.blend, www/tentara.glb        Looks and clothes are our invention; no signs on helmet or armour."""
+NAMA = 'tentara'; KEP = (1.10, 1.14, 12, 95)
+import os; SINI_ = os.path.dirname(os.path.abspath(__file__)); exec(open(os.path.join(SINI_, 'alat_orang.py'), encoding='utf8').read()); exec(open(os.path.join(SINI_, 'alat_raja.py'), encoding='utf8').read())
+jubah([(168, 32, -20, 42, 11), (180, 38, -26, 47, 11), (190, 53, -32, 53, 11), (200, 72, -39, 60, 11), (210, 86, -45, 66, 11), (224, 90, -54, 71, 10), (255, 88, -65, 75, 7), (300, 83, -73, 74, 3), (345, 79, -75, 70, 0), (384, 76, -73, 67, -1), (402, 76, -72, 67, -1), (412, 80, -74, 69, 0), (478, 90, -80, 77, 0), (560, 104, -88, 87, 0), (660, 118, -96, 97, 0), (735, 126, -100, 103, 0)],
+      'merah_zirah_s', 690, 676, 'y-(182-.2*(d+24))')
+lengan([(-84, 204, -78, 208, 12, 6, 0), (-100, 210, -73, 218, 12, 20, 0), (-110, 222, -67, 231, 12, 30, 0), (-117, 240, -65, 251, 12, 35, .03), (-125, 266, -66, 282, 11, 37, .06), (-134, 298, -70, 318, 10, 38, .09), (-143, 330, -75, 354, 9, 39, .12), (-150, 356, -80, 382, 8, 39, .14), (-154, 376, -84, 402, 7, 38, .15)], 'merah_zirah_s', 34)
+manset([(-142, 428, -109, 436, 3, 18.6), (-145, 434, -112, 442, 2, 20), (-150, 456, -120, 464, -3, 18.6), (-157, 480, -130, 487, -8, 16.4), (-159, 486, -132, 493, -9, 15.4)], 'zirah_s')
+# leather armour: closed, round neck, strips below the belt
+jubah_luar([(176, 42, -28, 52, 12), (184, 52, -33, 58, 12), (194, 70, -41, 64, 12), (204, 88, -48, 70, 12), (214, 97, -54, 74, 12), (226, 98, -60, 77, 11), (255, 95, -71, 81, 7), (300, 90, -79, 80, 3), (345, 86, -81, 76, 0), (384, 83, -79, 73, -1), (402, 83, -79, 73, -1), (414, 87, -81, 76, 0), (478, 98, -87, 85, 0), (560, 111, -95, 94, 0), (580, 114, -97, 96, 0)], 'zirah_s', (176, 580), (-9, -9), 540, 'y-(191+13*step(30, -40, d))', .6)
+v, dt = PARTS[-1][2], PARTS[-1][4]; ph = np.arctan2(v[:, 0], -v[:, 1]); jari_ = np.hypot(v[:, 0], v[:, 1]); luar = dt[:, 1] < .5; j_ = np.abs(((ph*9/pi) % 1)-.5)*pi/9*jari_; dt[:, 0] = np.where(luar & (v[:, 2] > 418) & (j_ < np.abs(dt[:, 0])), j_, dt[:, 0])
+for y0 in (268, 318): e_ = v[:, 2]-(y0+10*np.cos(ph)); dt[:, 0] = np.where(luar & (np.abs(e_) < np.abs(dt[:, 0])), e_, dt[:, 0])
+def ubah(r): r = r.copy(); y = r[:, 1]; r[:, 4] *= 1+.06*step(108, 126, y)*step(172, 158, y); r[:, 0] += 4*step(76, 60, y)*step(36, 46, y); return r
+kepala(ubah, [0, 1.0, 2.8, 5.0, 7.4, 10.8, 13.8, 15.0, 13.4, 8.8, 2.8, 0], [6.6, 4.6, 4.4, 5.2, 6.6, 7.0, 6.4], 'kulit_t', ('5.6*g(ax, 7.0, 3.0)', '4.4*g(ax, 7.0, 3.0)')); telinga(5, 116.5, 1.08, 1.18)
+H = []; rambut_dasar(np.vstack([spline([(-60, 60), (-36, 66), (-24, 78), (-17, 88), (-13, 98), (-12, 112), (-11, 124), (-7, 129), (-2, 126), (-1, 108), (5, 102), (12, 106), (16, 116), (14, 128), (14, 138), (22, 145)], 160), [(80, 145), (80, 40), (-60, 40)]]), 2.6, H, lambda x, d, y: y-(60+.34*(d+42)))
+nape('hitam_s', -2); add('rambut', 'hitam_s', *join(H))
+kubah(13, (3, 75), 0, 41.5, 53.5, [(-3, .97), (4, .985), (14, .975), (26, .90), (37, .74), (45, .50), (49, .25), (50, .01)], 'perunggu_s', 'topi'); kubah(13, (3, 75), 0, 44, 56, [(-5.5, .97), (-4.5, 1.01), (3.5, 1.01), (4.5, .97)], 'perunggu_t', 'topi_tepi')
+besarkan(('rambut', 'topi', 'telinga')); ikat([(379, 5), (381, 9.6), (388, 11), (400, 11.2), (410, 11), (416, 9.6), (418, 5)], 'ikat_s', [(389, 0), (408, 0)])
+v, f = tube(np.array([(0, -91, 398), (0, -86, 398)]), np.array([12., 14.]), 22); add('simpul', 'perunggu_s', v, f, polos(v)); BOBOT = {**{'manset_'+s: (lambda v, s=s: {'lengan_bawah_'+s: np.ones(len(v))}) for s in 'RL'}, 'simpul': lambda v: {'pinggul': np.ones(len(v))}}
+tangan_kaki('kulit_t', 'krem_s'); celana([(-50, 3, 560, 30, 34), (-55, 4, 700, 32, 37), (-62, 7, 800, 29, 33), (-65, 8, 850, 24, 28)], 'gelap_s'); bot('kulit_bot_s', 'sol_s', 1.18)
+belah('tunik', 'rompi'); pangku('pangku_tunik', 'merah_zirah_s', 1, lebar=1.0, garis=GARIS_PANGKU)
+selesai({'kulit_t': (226, 162, 112), 'hitam_s': (62, 50, 46), 'merah_zirah_s': (142, 58, 52), 'zirah_s': (104, 72, 56), 'ikat_s': (74, 50, 40), 'perunggu_s': (200, 146, 82), 'perunggu_t': (170, 116, 66), 'gelap_s': (84, 66, 64), 'kulit_bot_s': (112, 74, 54), 'sol_s': (74, 50, 42)})

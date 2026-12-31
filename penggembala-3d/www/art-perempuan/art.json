@@ -1,0 +1,257 @@
+{
+ "hijab": {
+  "front": {
+   "file": "hijab_front.png",
+   "rect": [
+    -110,
+    28,
+    220,
+    307
+   ]
+  },
+  "side": {
+   "file": "hijab_side.png",
+   "rect": [
+    -65,
+    28,
+    150,
+    312
+   ]
+  },
+  "back": {
+   "file": "hijab_back.png",
+   "rect": [
+    -110,
+    28,
+    220,
+    317
+   ]
+  }
+ },
+ "gaun": {
+  "front": {
+   "file": "gaun_front.png",
+   "rect": [
+    -152,
+    300,
+    305,
+    640
+   ]
+  },
+  "side": {
+   "file": "gaun_side.png",
+   "rect": [
+    -110,
+    300,
+    225,
+    640
+   ]
+  },
+  "back": {
+   "file": "gaun_back.png",
+   "rect": [
+    -151,
+    300,
+    302,
+    640
+   ]
+  }
+ },
+ "lengan_R": {
+  "front": {
+   "file": "lengan_R_front.png",
+   "rect": [
+    -170,
+    205,
+    120,
+    285
+   ]
+  },
+  "side": {
+   "file": "lengan_R_side.png",
+   "rect": [
+    -55,
+    205,
+    110,
+    285
+   ]
+  },
+  "back": {
+   "file": "lengan_R_back.png",
+   "rect": [
+    50,
+    205,
+    120,
+    285
+   ]
+  }
+ },
+ "lengan_L": {
+  "front": {
+   "file": "lengan_L_front.png",
+   "rect": [
+    50,
+    205,
+    120,
+    285
+   ]
+  },
+  "side": {
+   "file": "lengan_L_side.png",
+   "rect": [
+    -55,
+    205,
+    110,
+    285
+   ]
+  },
+  "back": {
+   "file": "lengan_L_back.png",
+   "rect": [
+    -170,
+    205,
+    120,
+    285
+   ]
+  }
+ },
+ "kepala": {
+  "face": {
+   "file": "face_calm.png",
+   "rect": [
+    -39,
+    70,
+    84,
+    82
+   ]
+  }
+ },
+ "muka": {
+  "calm": {
+   "file": "face_calm.png",
+   "rect": [
+    -39,
+    70,
+    84,
+    82
+   ]
+  },
+  "senyum": {
+   "file": "face_senyum.png",
+   "rect": [
+    -39,
+    70,
+    84,
+    82
+   ]
+  },
+  "ketawa": {
+   "file": "face_ketawa.png",
+   "rect": [
+    -39,
+    70,
+    84,
+    82
+   ]
+  },
+  "sedih": {
+   "file": "face_sedih.png",
+   "rect": [
+    -39,
+    70,
+    84,
+    82
+   ]
+  },
+  "kaget": {
+   "file": "face_kaget.png",
+   "rect": [
+    -39,
+    70,
+    84,
+    82
+   ]
+  },
+  "marah": {
+   "file": "face_marah.png",
+   "rect": [
+    -39,
+    70,
+    84,
+    82
+   ]
+  },
+  "mikir": {
+   "file": "face_mikir.png",
+   "rect": [
+    -39,
+    70,
+    84,
+    82
+   ]
+  },
+  "kedip": {
+   "file": "face_kedip.png",
+   "rect": [
+    -39,
+    70,
+    84,
+    82
+   ]
+  },
+  "calm_merem": {
+   "file": "face_calm_merem.png",
+   "rect": [
+    -39,
+    70,
+    84,
+    82
+   ]
+  },
+  "senyum_merem": {
+   "file": "face_senyum_merem.png",
+   "rect": [
+    -39,
+    70,
+    84,
+    82
+   ]
+  },
+  "sedih_merem": {
+   "file": "face_sedih_merem.png",
+   "rect": [
+    -39,
+    70,
+    84,
+    82
+   ]
+  },
+  "kaget_merem": {
+   "file": "face_kaget_merem.png",
+   "rect": [
+    -39,
+    70,
+    84,
+    82
+   ]
+  },
+  "marah_merem": {
+   "file": "face_marah_merem.png",
+   "rect": [
+    -39,
+    70,
+    84,
+    82
+   ]
+  },
+  "mikir_merem": {
+   "file": "face_mikir_merem.png",
+   "rect": [
+    -39,
+    70,
+    84,
+    82
+   ]
+  }
+ }
+}

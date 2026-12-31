@@ -1,0 +1,329 @@
+{
+ "tunik": {
+  "front": {
+   "file": "tunik_front.png",
+   "rect": [
+    -177,
+    165,
+    354,
+    745
+   ]
+  },
+  "side": {
+   "file": "tunik_side.png",
+   "rect": [
+    -140,
+    165,
+    290,
+    745
+   ]
+  },
+  "back": {
+   "file": "tunik_back.png",
+   "rect": [
+    -177,
+    165,
+    354,
+    745
+   ]
+  }
+ },
+ "lengan_R": {
+  "front": {
+   "file": "lengan_R_front.png",
+   "rect": [
+    -215,
+    200,
+    165,
+    320
+   ]
+  },
+  "back": {
+   "file": "lengan_R_back.png",
+   "rect": [
+    50,
+    200,
+    165,
+    320
+   ]
+  }
+ },
+ "lengan_L": {
+  "front": {
+   "file": "lengan_L_front.png",
+   "rect": [
+    50,
+    200,
+    165,
+    320
+   ]
+  },
+  "back": {
+   "file": "lengan_L_back.png",
+   "rect": [
+    -215,
+    200,
+    165,
+    320
+   ]
+  }
+ },
+ "kepala": {
+  "front": {
+   "file": "kepala_front.png",
+   "rect": [
+    -47,
+    60,
+    100,
+    200
+   ]
+  },
+  "side": {
+   "file": "kepala_side.png",
+   "rect": [
+    -70,
+    60,
+    100,
+    155
+   ]
+  },
+  "face": {
+   "file": "face_calm.png",
+   "rect": [
+    -39,
+    70,
+    84,
+    82
+   ]
+  }
+ },
+ "telinga": {
+  "side": {
+   "file": "telinga_side.png",
+   "rect": [
+    -20,
+    92,
+    48,
+    48
+   ]
+  }
+ },
+ "muka": {
+  "calm": {
+   "file": "face_calm.png",
+   "rect": [
+    -39,
+    70,
+    84,
+    82
+   ]
+  },
+  "baca": {
+   "file": "face_baca.png",
+   "rect": [
+    -39,
+    70,
+    84,
+    82
+   ]
+  },
+  "tenang": {
+   "file": "face_tenang.png",
+   "rect": [
+    -39,
+    70,
+    84,
+    82
+   ]
+  },
+  "lelah": {
+   "file": "face_lelah.png",
+   "rect": [
+    -39,
+    70,
+    84,
+    82
+   ]
+  },
+  "lirih": {
+   "file": "face_lirih.png",
+   "rect": [
+    -39,
+    70,
+    84,
+    82
+   ]
+  },
+  "senyum": {
+   "file": "face_senyum.png",
+   "rect": [
+    -39,
+    70,
+    84,
+    82
+   ]
+  },
+  "ketawa": {
+   "file": "face_ketawa.png",
+   "rect": [
+    -39,
+    70,
+    84,
+    82
+   ]
+  },
+  "sedih": {
+   "file": "face_sedih.png",
+   "rect": [
+    -39,
+    70,
+    84,
+    82
+   ]
+  },
+  "kaget": {
+   "file": "face_kaget.png",
+   "rect": [
+    -39,
+    70,
+    84,
+    82
+   ]
+  },
+  "marah": {
+   "file": "face_marah.png",
+   "rect": [
+    -39,
+    70,
+    84,
+    82
+   ]
+  },
+  "mikir": {
+   "file": "face_mikir.png",
+   "rect": [
+    -39,
+    70,
+    84,
+    82
+   ]
+  },
+  "kedip": {
+   "file": "face_kedip.png",
+   "rect": [
+    -39,
+    70,
+    84,
+    82
+   ]
+  },
+  "buta": {
+   "file": "face_buta.png",
+   "rect": [
+    -39,
+    70,
+    84,
+    82
+   ]
+  },
+  "calm_merem": {
+   "file": "face_calm_merem.png",
+   "rect": [
+    -39,
+    70,
+    84,
+    82
+   ]
+  },
+  "buta_merem": {
+   "file": "face_buta_merem.png",
+   "rect": [
+    -39,
+    70,
+    84,
+    82
+   ]
+  },
+  "baca_merem": {
+   "file": "face_baca_merem.png",
+   "rect": [
+    -39,
+    70,
+    84,
+    82
+   ]
+  },
+  "tenang_merem": {
+   "file": "face_tenang_merem.png",
+   "rect": [
+    -39,
+    70,
+    84,
+    82
+   ]
+  },
+  "lelah_merem": {
+   "file": "face_lelah_merem.png",
+   "rect": [
+    -39,
+    70,
+    84,
+    82
+   ]
+  },
+  "lirih_merem": {
+   "file": "face_lirih_merem.png",
+   "rect": [
+    -39,
+    70,
+    84,
+    82
+   ]
+  },
+  "senyum_merem": {
+   "file": "face_senyum_merem.png",
+   "rect": [
+    -39,
+    70,
+    84,
+    82
+   ]
+  },
+  "sedih_merem": {
+   "file": "face_sedih_merem.png",
+   "rect": [
+    -39,
+    70,
+    84,
+    82
+   ]
+  },
+  "kaget_merem": {
+   "file": "face_kaget_merem.png",
+   "rect": [
+    -39,
+    70,
+    84,
+    82
+   ]
+  },
+  "marah_merem": {
+   "file": "face_marah_merem.png",
+   "rect": [
+    -39,
+    70,
+    84,
+    82
+   ]
+  },
+  "mikir_merem": {
+   "file": "face_mikir_merem.png",
+   "rect": [
+    -39,
+    70,
+    84,
+    82
+   ]
+  }
+ }
+}

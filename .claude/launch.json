@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "penggembala", "runtimeExecutable": "python", "runtimeArgs": ["-m", "http.server", "5188", "--bind", "127.0.0.1", "--directory", "penggembala-3d/www"], "port": 5188 }
+  ]
+}

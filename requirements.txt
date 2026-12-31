@@ -1,0 +1,8 @@
+numpy
+scipy
+pillow
+opencv-python
+websocket-client
+# hanya untuk suara narator
+soundfile
+faster-whisper
